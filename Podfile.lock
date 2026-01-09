@@ -1,0 +1,27 @@
+PODS:
+  - CocoaLumberjack/Core (3.9.0)
+  - CocoaLumberjack/Swift (3.9.0):
+    - CocoaLumberjack/Core
+  - RGCoreKit (0.0.2):
+    - CocoaLumberjack/Swift
+  - RGCxrKit (0.0.3):
+    - RGCoreKit (= 0.0.2)
+
+DEPENDENCIES:
+  - RGCxrKit (= 0.0.3)
+
+SPEC REPOS:
+  "git@gitlab.rokid-inc.com:glass/ar-os/sprite_os/ios/specs.git":
+    - RGCxrKit
+  trunk:
+    - CocoaLumberjack
+    - RGCoreKit
+
+SPEC CHECKSUMS:
+  CocoaLumberjack: 5644158777912b7de7469fa881f8a3f259c2512a
+  RGCoreKit: 28a9f67424abfefedf55578a3473d84b48119ab2
+  RGCxrKit: ab4a9da6458b0eb0702c300101541259fa0102b5
+
+PODFILE CHECKSUM: a7e6646086f685f9a1dec5423ae3dd1358a4d9b4
+
+COCOAPODS: 1.16.2

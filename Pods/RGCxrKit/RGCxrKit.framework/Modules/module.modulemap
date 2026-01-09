@@ -1,0 +1,11 @@
+framework module RGCxrKit {
+  umbrella header "RGCxrKit-umbrella.h"
+
+  export *
+  module * { export * }
+}
+
+module RGCxrKit.Swift {
+  header "RGCxrKit-Swift.h"
+  requires objc
+}

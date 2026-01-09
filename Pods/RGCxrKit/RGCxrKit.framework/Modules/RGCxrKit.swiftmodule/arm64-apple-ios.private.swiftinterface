@@ -1,0 +1,580 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
+// swift-module-flags: -target arm64-apple-ios16.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name RGCxrKit
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
+import CommonCrypto
+import CoreBluetooth
+import ExternalAccessory
+import Foundation
+import NetworkExtension
+import ObjectiveC
+import RGCoreKit
+@_exported import RGCxrKit
+import Security
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+open class KeychainSwift {
+  open var lastResultCode: Darwin.OSStatus
+  open var accessGroup: Swift.String?
+  open var synchronizable: Swift.Bool
+  public init()
+  public init(keyPrefix: Swift.String)
+  #if compiler(>=5.3)
+  @discardableResult
+  open func set(_ value: Swift.String, forKey key: Swift.String, withAccess access: KeychainSwiftAccessOptions? = nil) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3)
+  @discardableResult
+  open func set(_ value: Foundation.Data, forKey key: Swift.String, withAccess access: KeychainSwiftAccessOptions? = nil) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3)
+  @discardableResult
+  open func set(_ value: Swift.Bool, forKey key: Swift.String, withAccess access: KeychainSwiftAccessOptions? = nil) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3)
+  open func get(_ key: Swift.String) -> Swift.String?
+  #endif
+  #if compiler(>=5.3)
+  open func getData(_ key: Swift.String, asReference: Swift.Bool = false) -> Foundation.Data?
+  #endif
+  #if compiler(>=5.3)
+  open func getBool(_ key: Swift.String) -> Swift.Bool?
+  #endif
+  @discardableResult
+  open func delete(_ key: Swift.String) -> Swift.Bool
+  public var allKeys: [Swift.String] {
+    get
+  }
+  @discardableResult
+  open func clear() -> Swift.Bool
+  @objc deinit
+}
+public enum KeychainSwiftAccessOptions {
+  case accessibleWhenUnlocked
+  case accessibleWhenUnlockedThisDeviceOnly
+  case accessibleAfterFirstUnlock
+  case accessibleAfterFirstUnlockThisDeviceOnly
+  case accessibleWhenPasscodeSetThisDeviceOnly
+  public static func == (a: KeychainSwiftAccessOptions, b: KeychainSwiftAccessOptions) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum RGCxrConnectionStatus : Swift.UInt {
+  case idle
+  case bleConnecting
+  case bleReconnecting
+  case bleConnected
+  case socketConnectd
+  #if compiler(>=5.3)
+  public init?(rawValue: Swift.UInt)
+  #endif
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@objc @_hasMissingDesignatedInitializers public class RGCxrPeripheral : ObjectiveC.NSObject {
+  public var serialNumber: Swift.String
+  public var peripheral: CoreBluetooth.CBPeripheral
+  public var rssi: Foundation.NSNumber?
+  @objc deinit
+}
+public enum RGCxrConnectionError : Swift.UInt {
+  case unknown
+  case peerRemovePairing
+  case notSuited
+  case authFailed
+  #if compiler(>=5.3)
+  public init?(rawValue: Swift.UInt)
+  #endif
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+public protocol RGCxrConnectionDelegate : ObjectiveC.NSObjectProtocol {
+  func onConnectionStatusChanged(old: RGCxrConnectionStatus, new: RGCxrConnectionStatus)
+  func onConnectionError(_ error: RGCxrConnectionError)
+}
+public protocol RGCxrCentralManagerDelegate : ObjectiveC.NSObjectProtocol {
+  func onCentralManagerStateChanged(_ state: CoreBluetooth.CBManagerState)
+}
+public protocol RGCxrScanDelegate : ObjectiveC.NSObjectProtocol {
+  func onPeripheralsChanged(new: RGCxrPeripheral, all: [RGCxrPeripheral])
+}
+public protocol RGCxrAccountDelegate : ObjectiveC.NSObjectProtocol {
+  #if compiler(>=5.3)
+  func onAccount(_ account: Swift.String?, callback: ((Swift.Bool, Swift.String?) -> Swift.Void)?)
+  #endif
+}
+public protocol RGCxrDataDelegate : ObjectiveC.NSObjectProtocol {
+  func onDataNotify(_ model: RGCxrDataResponse)
+  func onStreamReceived(_ model: RGCxrStreamResponse)
+  func onStartAudioStream(codec: Swift.Int32, type: Swift.String)
+  func onAudioStream(data: Foundation.Data)
+  func onARTCFrame(data: Foundation.Data)
+}
+public enum RGCxrSubCmd : Swift.String {
+  case Dev_GetGlassInfo
+  case Dev_BatteryChanged
+  case Dev_TimeUpdate
+  case Dev_GlassSound
+  case Dev_GlassBrightness
+  case Dev_WearingStatus
+  case Dev_Operate
+  case Dev_LegStatus
+  case Sync_Start
+  case Sync_Stop
+  case UnSync_Count
+  case Med_Count_Update
+  case Med_NotifyArPictureResult
+  case Med_Take_Photo_Global
+  case Med_NotifyMixRecordResult
+  case KeyDown
+  case KeyUp
+  case Exit
+  case NoNetwork
+  case ASR_Result
+  case ASR_Error
+  case ASR_None
+  case Ai_Error
+  case Ai_OpenCamera
+  case Ai_TakePhoto
+  case TTS_Result
+  case TTS_AudioFinished
+  case Pic_UploadError
+  case Ai_OnLineInstruct
+  case Ai_SceneStatus
+  case ASR_End
+  case Ai_Heartbeat
+  case Ai_EnterSubAgent
+  case OnStart
+  case OnStop
+  case NotifyConfig
+  case OnPushVideoFrame
+  case NotifyUserSpeaking
+  case NotifyUserAsr
+  case NotifyAIResponse
+  case NotifyCallBegin
+  case Weather_SendData
+  case Rec_GetName
+  case WordTips_AiContent
+  case WordTips_SendData
+  case WordTips_SetTvConfig
+  case WordTips_SetBTDevice
+  case WordTips_AllDevices
+  case WordTips_StartBTScan
+  case WordTips_StopBTScan
+  case Sys_StartGetWifiList
+  case Sys_StopGetWifiList
+  case Sys_UpdateWifiList
+  case Set_Bluetooth_Name
+  case Msg_SendGlobalToast
+  case Sys_Reconnect
+  case Sys_RestoreFactory
+  case Scene_Control
+  case Sys_Shutdown
+  case Sys_Reboot
+  case WordTips_SetMatchConfig
+  case Sys_SyncAncsApps
+  case Tts_SendPlayTts
+  case WordTips_RemoveBTDevice
+  case Schedule_Dismiss
+  case Trans_Ready
+  case Trans_Start
+  case Trans_Stop
+  case Trans_Result
+  case Trans_SetTvConfig
+  case Trans_RequestChangeSceneId
+  case Trans_Language_info
+  case Ota_NormalStart
+  case Ota_MsgNotify
+  case Ota_CheckStatus
+  case Ota_SetAutoOtaConfig
+  case Ota_QueryDeviceStatus
+  case Ota_ResultDeviceStatus
+  case Nav_Start
+  case Nav_Stop
+  case Nav_UpdateInfo
+  case Nav_UpdateLocPermissionTip
+  case Nav_NetProxyRequest
+  case Nav_NetProxyResponse
+  case Nav_Data
+  case Settings_Update
+  case Schedule_Add
+  case Schedule_Remove
+  case Schedule_Sync
+  case Memo_Sync
+  case Send_Custom_View_Icons
+  case Custom_View_Icons_Sent
+  case Open_Custom_View
+  case Custom_View_Opened
+  case Custom_View_Open_Failed
+  case Update_Custom_View
+  case Custom_View_Updated
+  case Close_Custom_View
+  case Custom_View_Closed
+  case Pay_InitAllSdk
+  case Pay_StartRecording
+  case Pay_StopRecording
+  case Pay_NetProxyRequest
+  case Pay_NetProxyResponse
+  case Pay_DeviceProxyRequest
+  case Pay_DeviceProxyResponse
+  case Pay_FinishPayment
+  #if compiler(>=5.3)
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum RGCxrCmd : Swift.String {
+  case Dev
+  case Med
+  case Ota
+  case Ai
+  case Ntf
+  case Nav
+  case Tra
+  case Sys
+  case ARTC
+  case Trans
+  case Other
+  case Settings
+  case Schedule
+  case Memo
+  case Custom_View
+  case Pay
+  #if compiler(>=5.3)
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers public class RGCxrKit : ObjectiveC.NSObject {
+  public static let shared: RGCxrKit
+  #if compiler(>=5.3)
+  weak public var accountDelegate: (any RGCxrAccountDelegate)? {
+    get
+    set
+  }
+  #endif
+  public var centralManagerState: CoreBluetooth.CBManagerState {
+    get
+  }
+  public var foundPeripherals: [RGCxrPeripheral] {
+    get
+  }
+  #if compiler(>=5.3)
+  public var connectedPeripheral: RGCxrPeripheral? {
+    get
+  }
+  #endif
+  public var isMFI: Swift.Bool {
+    get
+  }
+  public var isGlobal: Swift.Bool {
+    get
+    set
+  }
+  #if compiler(>=5.3)
+  public var currentAccessory: ExternalAccessory.EAAccessory? {
+    get
+  }
+  #endif
+  public var connectionStatus: RGCxrConnectionStatus {
+    get
+  }
+  public func setup()
+  public func startScan()
+  public func stopScan()
+  public func pauseReconnecting()
+  public func resumeReconnecting()
+  public func clearCache()
+  public func connect(to serialNumber: Swift.String, new: Swift.Bool, snEncryptContent: Foundation.Data, clientSecret: Swift.String)
+  #if compiler(>=5.3)
+  public func cancelConnect(_ callback: (() -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3)
+  public func cancelConnectAndClearCache(_ callback: (() -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3)
+  public func sendData(cmd: Swift.String, data: Any?, onResponse: ((RGCxrBaseResponse) -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3)
+  public func send(cmd: RGCxrCmd, subCmd: RGCxrSubCmd, data: Any? = nil, onResponse: ((RGCxrBaseResponse) -> Swift.Void)? = nil)
+  #endif
+  public func startAudioStream(type: Swift.String, isAEC: Swift.Bool = false)
+  public func stopAudioStream(type: Swift.String)
+  #if compiler(>=5.3)
+  public func sendStream(cmd: Swift.String, subCmd: Swift.String, args: Any?, data: Foundation.Data)
+  #endif
+  #if compiler(>=5.3)
+  public func sendStream(cmd: RGCxrCmd, subCmd: RGCxrSubCmd, args: Any? = nil, data: Foundation.Data)
+  #endif
+  public func addConnectionDelegate(_ delegate: any RGCxrConnectionDelegate)
+  public func removeConnectionDelegate(_ delegate: any RGCxrConnectionDelegate)
+  public func addScanDelegate(_ delegate: any RGCxrScanDelegate)
+  public func removeScanDelegate(_ delegate: any RGCxrScanDelegate)
+  public func addDataDelegate(_ delegate: any RGCxrDataDelegate)
+  public func removeDataDelegate(_ delegate: any RGCxrDataDelegate)
+  public func addCentralManagerDelegate(_ delegate: any RGCxrCentralManagerDelegate)
+  public func removeCentralManagerDelegate(_ delegate: any RGCxrCentralManagerDelegate)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class RGCxrBaseResponse : ObjectiveC.NSObject {
+  public var reqId: Swift.Int32
+  public var status: Swift.Int32
+  public var cmd: Swift.String
+  #if compiler(>=5.3)
+  public var enumCmd: RGCxrCmd? {
+    get
+  }
+  #endif
+  public var caps: Any?
+  public var subCmd: Swift.String
+  #if compiler(>=5.3)
+  public var enumSubCmd: RGCxrSubCmd? {
+    get
+  }
+  #endif
+  public func stringValue() -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public class RGCxrErrorResponse : RGCxrBaseResponse {
+  public var errorCode: Swift.Int32
+  public var errorMsg: Swift.String
+  public init(errorCode: Swift.Int32 = -1199, errorMsg: Swift.String = "")
+  override public func stringValue() -> Swift.String
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class RGCxrDataResponse : RGCxrBaseResponse {
+  public var responseData: Any?
+  override public func stringValue() -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class RGCxrStreamResponse : RGCxrDataResponse {
+  public var streamData: Foundation.Data?
+  override public func stringValue() -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+public protocol RGEasyAssistantDelegate : ObjectiveC.NSObjectProtocol {
+  func onKeydown(id: Swift.Float)
+  func onExit(id: Swift.Float)
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class RGEasyAssistantService : ObjectiveC.NSObject {
+  weak public var delegate: (any RGEasyAssistantDelegate)?
+  public func sendAsrResult(_ text: Swift.String)
+  public func openCamera(width: Swift.Int, height: Swift.Int, quality: Swift.Int)
+  #if compiler(>=5.3)
+  public func takePhoto(width: Swift.Int, height: Swift.Int, quality: Swift.Int, callback: ((Foundation.Data?) -> Swift.Void)?)
+  #endif
+  public func sendTtsResult(_ text: Swift.String)
+  public func audioFinish(isContinuous: Swift.Bool)
+  public func asrEmpty()
+  public func asrError()
+  public func assistantError()
+  public func noNetworkError()
+  public func asrEnd()
+  public func assistantExit()
+  public func sendOnlineInstruct(_ params: [Swift.String : Any])
+  @objc deinit
+}
+public struct RGEasyCxrPhotoConfig {
+  public var width: Swift.Int
+  public var height: Swift.Int
+  public var quality: Swift.Int
+  public init(width: Swift.Int, height: Swift.Int, quality: Swift.Int)
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class RGEasyCxrKit : ObjectiveC.NSObject {
+  public static let shared: RGEasyCxrKit
+  final public let mediaService: RGEasyMediaService
+  final public let settingsService: RGEasySettingsService
+  final public let assistantService: RGEasyAssistantService
+  #if compiler(>=5.3)
+  public func takePhoto(_ config: RGEasyCxrPhotoConfig, completion: ((Foundation.Data?) -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3)
+  public func sendCustomViewIcons(_ icons: Swift.String, completion: (() -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3)
+  public func openCustomView(_ view: Swift.String, completion: ((Swift.Int) -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3)
+  public func updateCustomView(_ view: Swift.String, completion: ((Swift.String?) -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3)
+  public func closeCustomView(_ view: Swift.String, completion: (() -> Swift.Void)?)
+  #endif
+  @objc deinit
+}
+public enum RGEasyMediaType {
+  case image
+  case video
+  case audio
+  public static func == (a: RGEasyMediaType, b: RGEasyMediaType) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public struct RGEasyMediaFile : Swift.Codable {
+  public var absoluteFilePath: Swift.String?
+  public var createDate: Swift.Int?
+  public var fileName: Swift.String?
+  public var fileSize: Swift.Int?
+  public var mimeType: Swift.String?
+  public var modifiedDate: Swift.Int?
+  public var webFilePath: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum RGEasyMediaConnectState : Swift.UInt {
+  case idle
+  case openingWifi
+  case connecting
+  case connected
+  #if compiler(>=5.3)
+  public init?(rawValue: Swift.UInt)
+  #endif
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+public protocol RGEasyMediaSyncDelegate : ObjectiveC.NSObjectProtocol {
+  func onConnectStateChanged(before: RGEasyMediaConnectState, after: RGEasyMediaConnectState)
+  func onMediaCountChanged(audio: Swift.Int, video: Swift.Int, picture: Swift.Int)
+  func onAudioDownloadProgress(total: Swift.Int, downloaded: Swift.Int, failed: Swift.Int)
+  func onAudioDownloadSizeProgress(total: Swift.Int, downloadedSize: Swift.Int)
+  func onAlbumDownloadProgress(total: Swift.Int, downloaded: Swift.Int, failed: Swift.Int)
+  func onAlbumDownloadSizeProgress(total: Swift.Int, downloadedSize: Swift.Int)
+  func onTotalDownloadProgress(total: Swift.Int, downloaded: Swift.Int, failed: Swift.Int)
+  func onTotalDownloadSizeProgress(totalSize: Swift.Int, downloadedSize: Swift.Int)
+  #if compiler(>=5.3)
+  func onFileDownloadResult(file: RGEasyMediaFile, error: Foundation.NSError?, url: Foundation.URL?)
+  #endif
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class RGEasyMediaService : ObjectiveC.NSObject {
+  weak public var delegate: (any RGEasyMediaSyncDelegate)?
+  public var connectState: RGEasyMediaConnectState {
+    get
+    set
+  }
+  public func startConnect()
+  public func disconnect()
+  #if compiler(>=5.3)
+  public func openFileListForDownload(mediaType: RGEasyMediaType, callback: (([RGEasyMediaFile]?, Foundation.NSError?) -> Swift.Void)?)
+  #endif
+  public func downloadFiles(_ files: [RGEasyMediaFile])
+  public func startVideo()
+  public func stopVideo()
+  public func startAudio()
+  public func stopAudio()
+  @objc deinit
+}
+public enum RGEasyAudioMode : Swift.String {
+  case omni
+  case orientation
+  #if compiler(>=5.3)
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum RGEasySoundEffect : Swift.String {
+  case resonant
+  case rhythm
+  case podcast
+  #if compiler(>=5.3)
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers public class RGEasySettingsService : ObjectiveC.NSObject {
+  public func setVideoDuration(value: Swift.Int, unit: Swift.Int)
+  public func setVideoConfig(width: Swift.Int, height: Swift.Int, fps: Swift.Int)
+  public func setPictureConfig(width: Swift.Int, height: Swift.Int)
+  public func setAudioMode(_ mode: RGEasyAudioMode)
+  public func setSoundEffect(_ type: RGEasySoundEffect)
+  @objc override dynamic public init()
+  @objc deinit
+}
+public struct KeychainSwiftConstants {
+  public static var accessGroup: Swift.String {
+    get
+  }
+  public static var accessible: Swift.String {
+    get
+  }
+  public static var attrAccount: Swift.String {
+    get
+  }
+  public static var attrSynchronizable: Swift.String {
+    get
+  }
+  public static var klass: Swift.String {
+    get
+  }
+  public static var matchLimit: Swift.String {
+    get
+  }
+  public static var returnData: Swift.String {
+    get
+  }
+  public static var valueData: Swift.String {
+    get
+  }
+  public static var returnReference: Swift.String {
+    get
+  }
+  public static var returnAttributes: Swift.String {
+    get
+  }
+  public static var secMatchLimitAll: Swift.String {
+    get
+  }
+}
+extension KeychainSwiftAccessOptions : Swift.Equatable {}
+extension KeychainSwiftAccessOptions : Swift.Hashable {}
+extension RGCxrConnectionStatus : Swift.Equatable {}
+extension RGCxrConnectionStatus : Swift.Hashable {}
+extension RGCxrConnectionStatus : Swift.RawRepresentable {}
+extension RGCxrConnectionError : Swift.Equatable {}
+extension RGCxrConnectionError : Swift.Hashable {}
+extension RGCxrConnectionError : Swift.RawRepresentable {}
+extension RGCxrSubCmd : Swift.Equatable {}
+extension RGCxrSubCmd : Swift.Hashable {}
+extension RGCxrSubCmd : Swift.RawRepresentable {}
+extension RGCxrCmd : Swift.Equatable {}
+extension RGCxrCmd : Swift.Hashable {}
+extension RGCxrCmd : Swift.RawRepresentable {}
+extension RGEasyMediaType : Swift.Equatable {}
+extension RGEasyMediaType : Swift.Hashable {}
+extension RGEasyMediaConnectState : Swift.Equatable {}
+extension RGEasyMediaConnectState : Swift.Hashable {}
+extension RGEasyMediaConnectState : Swift.RawRepresentable {}
+extension RGEasyAudioMode : Swift.Equatable {}
+extension RGEasyAudioMode : Swift.Hashable {}
+extension RGEasyAudioMode : Swift.RawRepresentable {}
+extension RGEasySoundEffect : Swift.Equatable {}
+extension RGEasySoundEffect : Swift.Hashable {}
+extension RGEasySoundEffect : Swift.RawRepresentable {}

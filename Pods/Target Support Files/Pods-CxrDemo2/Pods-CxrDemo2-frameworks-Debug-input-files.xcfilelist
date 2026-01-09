@@ -1,0 +1,4 @@
+${PODS_ROOT}/Target Support Files/Pods-CxrDemo2/Pods-CxrDemo2-frameworks.sh
+${BUILT_PRODUCTS_DIR}/CocoaLumberjack/CocoaLumberjack.framework
+${BUILT_PRODUCTS_DIR}/RGCoreKit/RGCoreKit.framework
+${PODS_ROOT}/RGCxrKit/RGCxrKit.framework
